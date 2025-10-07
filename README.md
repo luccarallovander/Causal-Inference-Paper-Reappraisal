@@ -1,63 +1,41 @@
 # Reappraisal of Téllez (2022): Land, Opportunism & Displacement in Colombia
 
 _This project re-examines Téllez (2022) on palm oil expansion and forced displacement in Colombia.  
-Using modern DiD estimators, new subnational data, and falsification tests, it reassesses identification, dynamics, and mechanisms behind displacement._
+Using modern Difference-in-Differences estimators, bringing in new complimentary subnational data, and falsification tests, it reassesses the identification, dynamics, and mechanisms behind displacement._
 
 ---
 
 ## Overview
 
-**Original claim (Téllez, 2022):** Palm cultivation increased displacement, especially where paramilitaries aligned with palm-growing elites.
+Téllez (2022) argues that palm oil cultivation increased displacement, particularly where paramilitaries aligned with palm-producing elites.  
+This reappraisal revisits those findings using improved estimators and new subnational data to test whether the displacement effects are robust and whether they stem from economic opportunism or institutional weakness.
 
-**This reappraisal:**
-- Evaluates estimator choice in **staggered treatment** settings (TWFE vs. modern DiD).
-- Re-estimates dynamics using **Sun & Abraham (2020)**, **Callaway & Sant’Anna (2021)**, and **Interactive Fixed Effects** (`fect`).
-- Introduces a **municipality-level soil quality** interaction (IGAC/CEDE) to test mechanism (opportunism vs. strategic targeting).
-- Adds **placebo period/equivalence tests** and **real-world placebo outcomes** (MOE electoral violence/fraud).
+Specifically, the study:
+1. Evaluates estimator choice in **staggered treatment** settings (TWFE vs. modern DiD).
+2. Re-estimates dynamics using **Sun & Abraham (2020)**, **Callaway & Sant’Anna (2021)**, and **Interactive Fixed Effects (fect)**.
+3. Introduces a new **soil quality interaction** (IGAC/CEDE) to test competing mechanisms.
+4. Adds **placebo period/equivalence tests** and **falsification outcomes** (MOE electoral violence/fraud).
 
-**Headline insight:** Core displacement effects are **robust** but **heterogeneous**—they are **weaker on highly fertile land**, suggesting targeting of **marginal, institutionally weaker** areas rather than simple rent-maximization in prime farmland.
-
----
-
-## Research Design & Methods
-
-### Data
-- Panel: Colombian **municipality–year**.
-- Outcomes: Displacement rate (inv-sine transformed); placebo outcomes: **electoral violence** & **electoral fraud** (MOE).
-- Treatment: Municipal **palm adoption** (staggered, absorbing).
-- Key covariates: **Coca presence**, **FARC attacks**, **AUC presence**.
-- New moderator: **Soil quality (1–8)** from **IGAC/CEDE** (municipality-specific).
-
-### Identification & Estimators
-- **Problem:** TWFE (via `lfe::felm`) can be biased with staggered adoption & heterogeneous effects (Goodman-Bacon, 2021).
-- **Estimators used:**
-  - **Sun & Abraham (2020)** event-study (alignment in event time) → `sunab()`.
-  - **Callaway & Sant’Anna (2021)** group-time ATT (staggered adoption, het. effects).
-  - **Interactive Fixed Effects** → `fect` (unit-specific factors/trends).
-  - **GSCM (`gsynth`)** replicated and clarified (calendar-time averaging; no event-time realignment).
-
-**Controls:** Municipality & year FE; time-varying coca and FARC controls.  
-**SEs:** Clustered at municipality level.
-
-## Key Results
-
-### 1) Replication & Dynamics
-- **Sun & Abraham** reproduces dynamic ATTs: **null pre-trends**, positive effects **~5 years post-adoption**.
-- **IFE (`fect`)** shows a similar trajectory with slightly larger post-treatment magnitudes.
-- Conclusion: **Palm adoption increases displacement**, timing aligned across estimators.
-
-### 2) Mechanism via Soil Quality (New Interaction)
-- Replaces national production interaction with **municipality-level soil quality**.
-- **Finding:** Displacement effect **declines as soil quality increases**; CIs widen at high fertility.
-- Interpretation: Violence/displacement more intense in **marginal or weak-capacity areas**, not necessarily the most fertile land — refining a simple opportunism story.
-
-### 3) Placebos & Assumption Checks
-- **Placebo period (pre-treatment)** and **equivalence** tests (with `fect`): **no spurious effects** (p ≈ 0.876; pre-ATT indistinguishable from zero).
-- **Real-world placebos** (MOE **electoral violence**/**fraud**, 2002–03; C&S 2021): **no detectable effects** pre or post.  
-  → Supports **specificity** of palm-related displacement vs. generalized instability.
-
-### 4) GSCM Clarification
-- Replicates `gsynth` plot; clarifies it averages in **calendar time** (not event time), thus **not** a dynamic event-study.
+**Key insight:** Displacement effects remain **robust** but are **heterogeneous**—they are **weaker in fertile, institutionally stronger areas**, suggesting targeted violence in more marginal regions rather than simple rent-seeking behavior.
 
 ---
 
+## Skills Used
+
+- Modern **Difference-in-Differences** estimation (Sun & Abraham, Callaway & Sant’Anna, Interactive FE)  
+- **Causal inference diagnostics** (placebo tests, falsification checks)  
+- **Spatial data integration** (soil quality and conflict datasets)  
+- Econometric modelling in **R** (`did`, `fect`, `gsynth`, `fixest`)  
+- Research replication and methodological evaluation  
+
+---
+
+## Contributions
+
+- **Reproduced** and validated core findings from Téllez (2022) using modern DiD estimators.  
+- **Introduced** a novel soil-quality moderator capturing local land value heterogeneity.  
+- **Demonstrated** that displacement effects concentrate in less fertile, institutionally weaker areas.  
+- **Implemented** rigorous placebo and falsification tests confirming robustness.  
+- **Clarified** methodological misinterpretations in the original GSCM implementation.  
+
+---
